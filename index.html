@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jezdi s Denisem</title>
+<meta name="description" content="Trenér freestyle koloběžky. Nejdřív zjistíme, proč ti trik nejde. Pak ho dotáhneme. Lekce 1:1, online rozbor videa a 6týdenní mentoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: betonový skatepark, křídový nákres trenéra, jeden hazard-oranžový akcent.
+   Single theme by choice (dark). */
+:root{
+  --asphalt:#121315;
+  --concrete:#1a1c1f;
+  --slab:#25282c;
+  --chalk:#efede6;
+  --dust:#a3a39b;
+  --hazard:#ff5a1f;
+  --ok:#8be0a0;
+  --display:'Archivo','Arial Narrow',Impact,sans-serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--asphalt);color:var(--chalk);font-family:var(--body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hazard);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;text-decoration:none;font-size:1.05rem;letter-spacing:.02em}
+.logo b{color:var(--hazard)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.85em 1.3em;border:2px solid var(--chalk);background:transparent;color:var(--chalk);font:600 .95rem var(--body);text-decoration:none;cursor:pointer;border-radius:2px;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--chalk)}
+.btn.hot{background:var(--hazard);border-color:var(--hazard);color:#140a05}
+.btn.hot:hover{box-shadow:4px 4px 0 var(--chalk)}
+.btn.sm{padding:.55em .9em;font-size:.85rem}
+
+/* hero */
+.hero{padding:34px 0 40px}
+.hero h1{font-size:clamp(2.8rem,12vw,9.5rem);letter-spacing:-.02em;line-height:.86}
+.hero h1 span{display:block}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--chalk)}
+.hero p{max-width:34rem;font-size:clamp(1.1rem,2.4vw,1.4rem);margin:26px 0 24px;color:var(--chalk)}
+.hero p em{font-style:normal;color:var(--hazard)}
+.hero-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:.4em .75em;border:1px solid #3a3d42;color:var(--dust);border-radius:99px}
+
+/* tape */
+.tape{background:var(--hazard);color:#140a05;transform:rotate(-1.2deg);margin:14px -20px 0;overflow:hidden;white-space:nowrap;border-block:3px solid #140a05}
+.tape div{display:inline-block;padding:.5em 0;font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:1.05rem;animation:tape 26s linear infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:72px 0}
+.sec-h{font-size:clamp(2rem,6vw,4rem);max-width:15ch}
+.sec-p{max-width:40rem;color:var(--dust);margin:16px 0 0}
+
+/* lab */
+.lab-panel{margin-top:30px;background:var(--concrete);border:1px solid #2f3237;border-radius:4px;overflow:hidden}
+#lab{display:block;width:100%;height:clamp(260px,40vw,400px)}
+.lab-bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid #2f3237;color:var(--dust)}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #2f3237}
+.ctl{padding:22px 20px;display:flex;flex-direction:column;gap:20px}
+.ctl-item label{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:8px}
+.ctl-item label span{font-family:var(--mono);font-weight:400;font-size:.85rem;color:var(--hazard)}
+input[type=range]{width:100%;accent-color:var(--hazard);height:28px;cursor:pointer}
+.ctl-btns{display:flex;flex-wrap:wrap;gap:10px}
+.read{padding:22px 20px;border-left:1px solid #2f3237;display:flex;flex-direction:column;gap:14px;background:var(--slab)}
+.spin-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.spin-n{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(3rem,8vw,5rem);line-height:.9;font-variant-numeric:tabular-nums}
+.verdict{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:1.5rem;color:var(--hazard)}
+.verdict.good{color:var(--ok)}
+.gauge{position:relative;height:14px;background:#17191c;border-radius:2px;margin-top:8px}
+.zone{position:absolute;top:0;bottom:0;background:rgba(139,224,160,.35);border-inline:2px solid var(--ok)}
+.pin{position:absolute;top:-6px;width:4px;height:26px;background:var(--hazard);transform:translateX(-2px);transition:left .25s}
+.pin.good{background:var(--ok)}
+.ticks{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:.7rem;color:var(--dust)}
+.why{margin:0;font-size:1rem}
+.eq{font-family:var(--mono);font-size:.82rem;color:var(--dust);margin:0}
+.fix{font-size:.95rem;margin:0;padding-top:12px;border-top:1px dashed #4a4d52}
+.fix b{color:var(--ok);font-weight:600}
+.note{font-size:.8rem;color:var(--dust);margin:14px 0 0}
+
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.offer{background:var(--concrete);border:1px solid #2f3237;padding:26px 22px;display:flex;flex-direction:column;gap:14px;border-radius:4px}
+.offer h3{font-size:1.6rem}
+.offer p{margin:0;color:var(--dust);flex:1}
+.offer .btn{align-self:flex-start}
+
+/* parents */
+.parents{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.quote{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(1.8rem,4.6vw,3.2rem);line-height:1}
+.quote em{font-style:normal;color:var(--hazard)}
+
+/* timeline */
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--chalk);padding-top:14px}
+.steps li::before{content:"TÝDEN " counter(s);font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;color:var(--hazard)}
+.steps h3{font-size:1.25rem;margin:6px 0 8px}
+.steps p{margin:0;color:var(--dust);font-size:.98rem}
+
+/* final */
+.final{background:var(--hazard);color:#140a05;padding:70px 0;margin-top:30px}
+.final h2{font-size:clamp(2.6rem,10vw,8rem);line-height:.88}
+.final p{font-size:1.2rem;max-width:34rem;margin:20px 0 28px;font-weight:500}
+.final .btn{border-color:#140a05;color:#140a05}
+.final .btn:hover{box-shadow:4px 4px 0 #140a05}
+.final .btn.dark{background:#140a05;color:var(--chalk)}
+footer{padding:26px 0;color:var(--dust);font-size:.85rem}
+
+@media (max-width:860px){
+  .lab-grid,.parents{grid-template-columns:1fr}
+  .read{border-left:0;border-top:1px solid #2f3237}
+  .offers,.steps{grid-template-columns:1fr}
+  section{padding:54px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tape div{animation:none}
+  html{scroll-behavior:auto}
+  .btn,.pin{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">Jezdi s <b>Denisem</b></a>
+    <!-- TODO: dosaď svůj Instagram místo odkazu níže -->
+    <a class="btn sm hot" href="https://www.instagram.com/" target="_blank" rel="noopener">Napiš LEKCE</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1><span>Jezdi</span><span class="out">s Denisem</span></h1>
+    <p>Trenér freestyle koloběžky. Neučím tě, jak trik vypadá. Ukážu ti, <em>proč ti nejde</em>, a opravíme to.</p>
+    <div class="hero-row">
+      <a class="btn hot" href="#lab">Zkus Trick Lab ↓</a>
+      <a class="btn" href="#nabidka">Jak se mnou jezdit</a>
+    </div>
+    <div class="chips">
+      <span class="chip">lekce 1:1</span>
+      <span class="chip">online rozbor videa</span>
+      <span class="chip">6týdenní mentoring</span>
+      <span class="chip">děti i dospělí</span>
+    </div>
+  </header>
+</div>
+
+<div class="tape" aria-hidden="true">
+  <div>PROČ TI TO NEJDE ✦ ROZJEZD ✦ ODRAZ ✦ ROTACE ✦ DOPAD ✦ PROČ TI TO NEJDE ✦ ROZJEZD ✦ ODRAZ ✦ ROTACE ✦ DOPAD ✦ PROČ TI TO NEJDE ✦ ROZJEZD ✦ ODRAZ ✦ ROTACE ✦ DOPAD ✦ PROČ TI TO NEJDE ✦ ROZJEZD ✦ ODRAZ ✦ ROTACE ✦ DOPAD ✦ </div>
+</div>
+
+<section id="lab-sec">
+  <div class="wrap">
+    <div class="label">Trick Lab</div>
+    <h2 class="sec-h" style="margin-top:10px">Backflip. Tři páky.</h2>
+    <p class="sec-p">Backflip nespadne náhodou. Rozhodují o něm tři věci: kolik máš výšky, kdy začneš točit a jak zavřené máš tělo. Posuň je a uvidíš, kde a proč to spadne.</p>
+
+    <div class="lab-panel">
+      <canvas id="lab" role="img" aria-label="Animace backflipu z kickeru na landing. Výsledek se mění podle tří posuvníků pod ní."></canvas>
+      <div class="lab-bar mono"><span id="bar-l" class="label">Slow-mo 55 %</span><span id="bar-r" class="label"></span></div>
+      <div class="lab-grid">
+        <div class="ctl">
+          <div class="ctl-item">
+            <label for="pop">Síla odrazu <span id="pop-v"></span></label>
+            <input id="pop" type="range" min="30" max="100" value="70">
+          </div>
+          <div class="ctl-item">
+            <label for="dly">Kdy začneš točit <span id="dly-v"></span></label>
+            <input id="dly" type="range" min="0" max="50" value="15">
+          </div>
+          <div class="ctl-item">
+            <label for="tuck">Zavřené tělo <span id="tuck-v"></span></label>
+            <input id="tuck" type="range" min="0" max="100" value="60">
+          </div>
+          <div class="ctl-btns">
+            <button class="btn hot sm" id="replay" type="button">Jedeš ▶</button>
+            <button class="btn sm" id="fix" type="button">Oprav to jako Denis</button>
+          </div>
+        </div>
+        <div class="read" aria-live="polite">
+          <div class="label">Rotace ve vzduchu (cíl 360°)</div>
+          <div class="spin-row"><div class="spin-n" id="spin">0°</div><div class="verdict" id="verdict"></div></div>
+          <div>
+            <div class="gauge"><div class="zone" id="zone"></div><div class="pin" id="pin"></div></div>
+            <div class="ticks"><span>0°</span><span>180°</span><span>360°</span><span>540°</span><span>720°</span></div>
+          </div>
+          <p class="eq" id="eq"></p>
+          <p class="why" id="why"></p>
+          <p class="fix" id="fixtxt"></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Zjednodušený model pro představu. Skutečný trik řeším s tebou na místě, s tvým tělem a tvou koloběžkou.</p>
+  </div>
+</section>
+
+<section id="nabidka" style="background:var(--concrete)">
+  <div class="wrap">
+    <div class="label">Jak se mnou jezdit</div>
+    <h2 class="sec-h" style="margin-top:10px">Tři cesty ke stejnému triku</h2>
+    <div class="offers">
+      <article class="offer">
+        <h3>Lekce 1:1</h3>
+        <p>Na skateparku, v tvém tempu. Vidím rozjezd, odraz i dopad a opravuju to, co se děje doopravdy, ne to, co se děje podle videa z internetu.</p>
+        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Zeptat se na termín</a>
+      </article>
+      <article class="offer">
+        <h3>Online rozbor videa</h3>
+        <p>Pošleš záběr pokusů. Dostaneš zpátky, kde se trik láme a co přesně udělat jinak. Funguje odkudkoli.</p>
+        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Poslat video</a>
+      </article>
+      <article class="offer">
+        <h3>6týdenní mentoring</h3>
+        <p>Plán na šest týdnů, týdenní hovory a úkoly mezi nimi. Pro rider, kteří chtějí konečně dotáhnout trik, který jim visí v hlavě.</p>
+        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">Chci víc info</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap parents">
+    <div class="quote">Neříkám ti, ať to <em>zkusíš znovu</em>. Říkám ti, <em>co změnit</em>.</div>
+    <div>
+      <div class="label">Pro rodiče</div>
+      <p style="margin:12px 0 0">Učím nejdřív techniku a bezpečný pád, teprve potom triky. Dítě se nenaučí odvahu tím, že padá pořád dokola. Naučí se ji, když ví, co dělá a proč. Rodič se může dívat celou lekci.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--concrete)">
+  <div class="wrap">
+    <div class="label">Osnova (návrh)</div>
+    <h2 class="sec-h" style="margin-top:10px">Šest týdnů mentoringu</h2>
+    <ol class="steps">
+      <li><h3>Diagnostika</h3><p>Natočíš pokusy. Najdu místo, kde se trik láme.</p></li>
+      <li><h3>Postoj a rozjezd</h3><p>Rychlost a váha na koloběžce, základ všeho.</p></li>
+      <li><h3>Odraz</h3><p>Kdy, kam a jak silně. Výška, ze které se dá točit.</p></li>
+      <li><h3>Rotace a načasování</h3><p>Kdy začít, kdy zavřít tělo, kdy se otevřít.</p></li>
+      <li><h3>Dopad a pády</h3><p>Jak dopadnout, a jak spadnout, když to nevyjde.</p></li>
+      <li><h3>Hlava</h3><p>Mentální blok. První čistý trik na videu.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <h2>Napiš<br>LEKCE</h2>
+    <p>Do DM na Instagramu napiš slovo <b>LEKCE</b>. Pošlu ti volné termíny a řekneme si, na čem budeme pracovat.</p>
+    <a class="btn dark" href="https://www.instagram.com/" target="_blank" rel="noopener">Otevřít Instagram</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">© Jezdi s Denisem · freestyle koloběžka</div>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const G = 9.8, VX = 4, BASE = .57, GAP = 1.6, SLOW = .55;
+  const cv = $('lab'), ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const C = {chalk:css('--chalk'), dust:css('--dust'), hazard:css('--hazard'), ok:css('--ok'), slab:css('--slab'), concrete:css('--concrete')};
+
+  let W=0, H=0, dpr=1, ppm=1, ox=0, oy=0;
+  let M = null, simT = 0, total = 1, raf = 0, timer = 0;
+
+  function model(p, d, t){
+    const vy = 3 + p/100*3, T = 2*vy/G, w = 280 + t*5;
+    const air = Math.max(0, T - d);
+    return {p, d, t, vy, T, w, air, spin: w*air, apex: vy*vy/(2*G)};
+  }
+  function read(){ return model(+$('pop').value, +$('dly').value/100, +$('tuck').value); }
+  function outcome(m){
+    const r = m.spin - 360;
+    return Math.abs(r) <= 30 ? 'clean' : (r < 0 ? 'under' : 'over');
+  }
+  function solve(p){
+    const T = model(p,0,0).T;
+    let d = .12, w = 360/(T - d), t = (w - 280)/5;
+    if (t > 100){ t = 100; d = T - 360/780; }
+    if (t < 0){ t = 0; d = Math.max(0, T - 360/280); }
+    return {p, d, t};
+  }
+
+  /* ---------- text ---------- */
+  function explain(m){
+    const o = outcome(m), r = Math.round(m.spin - 360), a = Math.abs(r);
+    const f = n => n.toFixed(2).replace('.', ',');
+    $('eq').textContent = `Rotace = ${Math.round(m.w)} °/s × ${f(m.air)} s = ${Math.round(m.spin)}°`;
+    let why = '';
+    if (o === 'clean'){
+      why = 'Sedí. Tělo přijde na landing zhruba v pozici, ve které má být. Teď to zkus udržet pokaždé stejně, nejen jednou.';
+    } else if (o === 'under'){
+      if (m.d > .22) why = `Začínáš točit pozdě. Ve vzduchu jsi ${f(m.d)} s bez rotace. Backflip se rozjíždí hned z odrazu. Když čekáš, až budeš nahoře, chybí ti ${a}°. Padneš dopředu na ruce a hlavu.`;
+      else if (m.p < 55) why = `Málo výšky. Vzduch tě drží jen ${f(m.T)} s a na rotaci nezbývá čas. Chybí ${a}°. Víc zatlač do odrazu, než začneš točit. Bez výšky se přetáčet nedá.`;
+      else if (m.t < 40) why = `Máš otevřené tělo, takže se točíš pomalu a chybí ti ${a}°. Přitáhni kolena k hrudi. Rotace se zrychlí a stihneš to. Jinak padneš dopředu.`;
+      else why = `Chybí ti ${a}°. Točíš moc krátce nebo moc pomalu. Začni dřív, nebo víc zavři tělo. Jinak padneš dopředu na ruce.`;
+    } else {
+      if (m.t > 70) why = `Držíš tělo zavřené moc dlouho a točíš se rychlostí ${Math.round(m.w)} °/s. Máš o ${a}° navíc. Otevři se dřív, jakmile vidíš zem. Jinak spadneš na záda.`;
+      else if (m.p > 80) why = `Máš hodně vzduchu (${f(m.T)} s), takže rotace běží dlouho a je o ${a}° navíc. Začni točit později nebo míň zavři tělo. Jinak spadneš na záda.`;
+      else if (m.d < .1) why = `Rotaci spouštíš okamžitě a má moc času. Máš o ${a}° navíc. Pozdrž začátek o pár setin a trefíš landing. Jinak spadneš na záda.`;
+      else why = `Točíš ${Math.round(m.w)} °/s po dobu ${f(m.air)} s, tedy o ${a}° víc, než je třeba. Začni o chvilku později nebo zpomal rotaci otevřením těla. Jinak spadneš na záda.`;
+    }
+    $('why').textContent = why;
+    const s = solve(m.p);
+    $('fixtxt').innerHTML = o === 'clean'
+      ? '<b>Čistý landing.</b> Zkus posunout jiný posuvník a podívej se, co se rozbije.'
+      : `<b>Oprava:</b> při stejné výšce začni točit po ${s.d.toFixed(2).replace('.', ',')} s a drž tělo na ${Math.round(s.t)} %.`;
+  }
+
+  function ui(m, o){
+    $('pop-v').textContent = `${m.apex.toFixed(1).replace('.', ',')} m · ${m.T.toFixed(2).replace('.', ',')} s`;
+    $('dly-v').textContent = m.d === 0 ? 'hned z odrazu' : `po ${m.d.toFixed(2).replace('.', ',')} s`;
+    $('tuck-v').textContent = `${Math.round(m.w)} °/s`;
+    $('spin').textContent = `${Math.round(m.spin)}°`;
+    const v = $('verdict');
+    v.textContent = o === 'clean' ? 'Čistý landing' : (o === 'under' ? 'Nedotočeno' : 'Přetočeno');
+    v.className = 'verdict' + (o === 'clean' ? ' good' : '');
+    $('zone').style.left = (330/720*100) + '%'; $('zone').style.width = (60/720*100) + '%';
+    const pin = $('pin'); pin.style.left = Math.min(100, m.spin/720*100) + '%'; pin.className = 'pin' + (o === 'clean' ? ' good' : '');
+    $('bar-r').textContent = o === 'clean' ? 'výsledek: landing' : (o === 'under' ? 'výsledek: pád dopředu' : 'výsledek: pád na záda');
+  }
+
+  /* ---------- canvas ---------- */
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    oy = H*.8;
+    ppm = Math.min(W/10.2, (oy - 14)/3.3);
+    ox = (W - 10.2*ppm)/2 + 1.5*ppm;
+    if (M) render(simT);
+  }
+  const sx = x => ox + x*ppm, sy = y => oy - y*ppm;
+  const lerp = (a,b,k) => a + (b-a)*k;
+  const ease = k => 1 - Math.pow(1-k, 3);
+
+  function pose(m, tt){
+    if (tt <= m.T){
+      return {x: VX*tt, y: BASE + m.vy*tt - .5*G*tt*tt, ang: m.w*Math.max(0, tt - m.d), air:true};
+    }
+    const u = tt - m.T, o = outcome(m), x0 = VX*m.T;
+    if (o === 'clean'){
+      return {x: x0 + 1.3*(1 - Math.exp(-u*2.5)), y: BASE - .05*Math.sin(Math.min(u,.3)/.3*Math.PI), ang: lerp(m.spin, 360, Math.min(1, u/.15)), air:false};
+    }
+    const k = ease(Math.min(1, u/.5));
+    const targ = o === 'under' ? Math.min(m.spin, 270) : Math.max(m.spin, 450);
+    return {x: x0 + 1.0*(1 - Math.exp(-u*3)), y: lerp(BASE, .22, k), ang: lerp(m.spin, targ, k), air:false};
+  }
+
+  function chalkLine(pts, width, alpha){
+    for (let j = 0; j < 2; j++){
+      ctx.beginPath();
+      pts.forEach((p,i) => { const jx = j ? .9 : 0, jy = j ? -.7 : 0; i ? ctx.lineTo(p[0]+jx, p[1]+jy) : ctx.moveTo(p[0]+jx, p[1]+jy); });
+      ctx.strokeStyle = C.chalk; ctx.globalAlpha = j ? alpha*.5 : alpha; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawScene(m){
+    ctx.clearRect(0,0,W,H);
+    /* kicker */
+    const ramp = [];
+    for (let i = 0; i <= 24; i++){ const x = -1.5 + 1.5*i/24; ramp.push([sx(x), sy(-.7 + .7*Math.pow((x+1.5)/1.5, 2))]); }
+    ctx.beginPath(); ctx.moveTo(sx(-1.5), sy(-.7)); ramp.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(sx(0), sy(-.7)); ctx.closePath();
+    ctx.fillStyle = C.slab; ctx.fill();
+    /* landing deck */
+    ctx.fillStyle = C.slab; ctx.fillRect(sx(GAP), sy(0), sx(8.7) - sx(GAP), .7*ppm);
+    chalkLine(ramp, 2.4, .9);
+    chalkLine([[sx(GAP), sy(0)], [sx(8.7), sy(0)]], 2.4, .9);
+    chalkLine([[sx(-1.5), sy(-.7)], [sx(0), sy(-.7)]], 1.4, .35);
+    chalkLine([[sx(0), sy(-.7)], [sx(GAP), sy(-.7)]], 1.4, .35);
+    chalkLine([[sx(GAP), sy(0)], [sx(GAP), sy(-.7)]], 1.4, .5);
+    /* labels */
+    ctx.fillStyle = C.dust; ctx.font = `500 ${Math.max(10, ppm*.13)}px DM Mono, monospace`; ctx.textAlign = 'center';
+    ctx.fillText('KICKER', sx(-.95), sy(-.7) - ppm*.12);
+    ctx.fillText('LANDING', sx(6.6), sy(0) + ppm*.3);
+    /* predicted path */
+    ctx.setLineDash([4,7]); ctx.strokeStyle = C.chalk; ctx.globalAlpha = .28; ctx.lineWidth = 1.4; ctx.beginPath();
+    for (let i = 0; i <= 40; i++){ const t = m.T*i/40, y = BASE + m.vy*t - .5*G*t*t; i ? ctx.lineTo(sx(VX*t), sy(y)) : ctx.moveTo(sx(VX*t), sy(y)); }
+    ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+
+  function drawRider(p, tf){
+    ctx.save();
+    ctx.translate(sx(p.x), sy(p.y));
+    ctx.rotate(-p.ang*Math.PI/180);
+    ctx.scale(ppm, -ppm);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* scooter */
+    ctx.strokeStyle = C.chalk; ctx.lineWidth = .04;
+    ctx.beginPath(); ctx.moveTo(-.30,-.50); ctx.lineTo(.26,-.50); ctx.moveTo(.28,-.50); ctx.lineTo(.20,.05); ctx.moveTo(.16,.05); ctx.lineTo(.25,.05); ctx.stroke();
+    ctx.lineWidth = .03;
+    [-.30,.30].forEach(x => { ctx.beginPath(); ctx.arc(x, -.51, .06, 0, 7); ctx.stroke(); });
+    /* rider */
+    const hip = [-.04, -.10 + .18*tf], knee = [.10 + .20*tf, -.28 + .12*tf], foot = [0, -.50];
+    const sh = [-.02 + .10*tf, .38 - .12*tf], hand = [.20, .05 + .15*tf], head = [.02 + .10*tf, .55 - .20*tf];
+    ctx.strokeStyle = C.hazard; ctx.lineWidth = .06;
+    ctx.beginPath(); ctx.moveTo(foot[0], foot[1]); ctx.lineTo(knee[0], knee[1]); ctx.lineTo(hip[0], hip[1]); ctx.lineTo(sh[0], sh[1]); ctx.lineTo(hand[0], hand[1]); ctx.stroke();
+    ctx.fillStyle = C.hazard; ctx.beginPath(); ctx.arc(head[0], head[1], .095, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  function render(tt){
+    const m = M; drawScene(m);
+    const o = outcome(m);
+    /* ghost trail */
+    const lim = Math.min(tt, m.T);
+    for (let g = 0; g <= lim; g += .06){
+      const q = pose(m, g); ctx.fillStyle = C.hazard; ctx.globalAlpha = .22; ctx.beginPath(); ctx.arc(sx(q.x), sy(q.y), 2.2, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const p = pose(m, tt);
+    const tf = p.air && tt > m.d ? (m.t/100)*Math.min(1, (tt - m.d)/.12) : 0;
+    /* rotation gauge */
+    const a = Math.min(p.ang, 360);
+    if (p.ang > 2){
+      const cx = sx(p.x), cy = sy(p.y), r = ppm*.85;
+      ctx.lineWidth = 1.5; ctx.strokeStyle = C.chalk; ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.lineWidth = 4; ctx.strokeStyle = (!p.air && o === 'clean') ? C.ok : C.hazard; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 - a*Math.PI/180, true); ctx.stroke();
+      ctx.fillStyle = C.chalk; ctx.fillRect(cx-1, cy - r - 6, 2, 12);
+      ctx.font = `500 ${Math.max(11, ppm*.15)}px DM Mono, monospace`; ctx.textAlign = 'center'; ctx.fillStyle = C.chalk;
+      ctx.fillText(`${Math.round(Math.min(p.ang, m.spin))}°`, cx, cy - r - 12);
+    }
+    drawRider(p, tf);
+    /* landing marker */
+    if (tt > m.T){
+      const lx = sx(VX*m.T), u = tt - m.T;
+      if (o === 'clean'){ ctx.strokeStyle = C.ok; ctx.globalAlpha = Math.max(0, 1 - u/.6); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(lx, sy(0), ppm*(.2 + u*1.4), 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+      else { const s = ppm*.14; ctx.strokeStyle = C.hazard; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(lx-s, sy(0)+s*.4); ctx.lineTo(lx+s, sy(0)+s*2.2); ctx.moveTo(lx+s, sy(0)+s*.4); ctx.lineTo(lx-s, sy(0)+s*2.2); ctx.stroke(); }
+    }
+  }
+
+  /* ---------- run ---------- */
+  function refresh(){ M = read(); total = M.T + .95; const o = outcome(M); ui(M, o); explain(M); }
+  function play(){
+    cancelAnimationFrame(raf);
+    refresh();
+    if (reduced){ simT = total; render(simT); return; }
+    let t0 = 0;
+    const loop = now => {
+      if (!t0) t0 = now;
+      simT = (now - t0)/1000*SLOW; if (simT > total) simT = total;
+      render(simT);
+      if (simT < total) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+  function schedule(){ cancelAnimationFrame(raf); refresh(); simT = M.T*.5; render(simT); clearTimeout(timer); timer = setTimeout(play, 280); }
+
+  ['pop','dly','tuck'].forEach(id => $(id).addEventListener('input', schedule));
+  $('replay').addEventListener('click', () => { clearTimeout(timer); play(); });
+  $('fix').addEventListener('click', () => {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    const s = solve(+$('pop').value);
+    const from = [+$('dly').value, +$('tuck').value], to = [Math.round(s.d*100), Math.round(s.t)];
+    const t0 = performance.now();
+    const step = now => {
+      const k = reduced ? 1 : ease(Math.min(1, (now - t0)/500));
+      $('dly').value = lerp(from[0], to[0], k); $('tuck').value = lerp(from[1], to[1], k);
+      refresh(); simT = M.T*.5; render(simT);
+      if (k < 1) requestAnimationFrame(step); else play();
+    };
+    requestAnimationFrame(step);
+  });
+
+  addEventListener('resize', resize);
+  resize(); refresh(); simT = M.T*.5; render(simT);
+  setTimeout(play, 900);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (simT >= total) render(simT); });
+})();
+</script>
+</body>
+</html>
