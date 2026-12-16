@@ -1,0 +1,9 @@
+[
+ {"id":"hook",  "text":"Bylo mi dvanáct. A celej skatepark se mi smál.", "tts":"Bylo mi dvanáct. A celej skejtpark se mi smál."},
+ {"id":"fall",  "text":"Padesát pádů na tailwhipu. Krvavý kolena.", "tts":"Padesát pádů na tejlvipu. Krvavý kolena."},
+ {"id":"poser", "text":"Starší kluci to natáčeli. Pozér, říkali.", "tts":"Starší kluci to natáčeli. Pozér, říkali."},
+ {"id":"quit",  "text":"Chtěl jsem to zabalit.", "tts":"Chtěl jsem to zabalit."},
+ {"id":"guy",   "text":"Pak si ke mně sedl jeden týpek: Nepadáš, protože nemáš talent. Padáš, protože ti nikdo neukázal proč.", "tts":"Pak si ke mně sedl jeden týpek. Nepadáš, protože nemáš talent. Padáš, protože ti nikdo neukázal proč."},
+ {"id":"land",  "text":"Ten den jsem to dal.", "tts":"Ten den jsem to dal."},
+ {"id":"now",   "text":"Dneska jsem Deswinzs. A ten týpek jsem teď já. Napiš LEKCE do DM.", "tts":"Dneska jsem Desvinz. A ten týpek jsem teď já. Napiš lekce do dýem."}
+]
